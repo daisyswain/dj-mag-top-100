@@ -194,7 +194,7 @@ dash.draw('profile',(el)=>{const d=dash.data('careers');if(bad(el,d))return;el.r
  head.append(hb);el.append(head);
  const st=djEl('dl','dj-pstats');const add=(t,v,sm)=>{const w=djEl('div');const dd=djEl('dd',null,v);if(sm)dd.append(' ',djEl('small',null,sm));w.append(djEl('dt',null,t),dd);st.append(w)};
  add('2026 poll',c.now?djOrd(c.now):'Not in it');add('Best place',djOrd(c.best),`in ${c.best_year}`);add('Polls',String(c.lists),`${c.first}–${c.last}`);add('#1s and top 10s',`${c.no1s} · ${c.top10s}`);add('Career points',c.points.toLocaleString('en-GB'),`${djOrd(c.points_rank)} of ${d.data.length}`);
- if(S)add('Spotify listeners',fmtM(S.listeners),`${djOrd(S.listen_rank)} of 2026 DJs`);if(T&&T.tl_rank)add('1001Tracklists 2026',djOrd(T.tl_rank),`${T.tl_support.toLocaleString('en-GB')} DJs played them`);if(R)add('Resident Advisor best',djOrd(R.ra_best),`in ${R.ra_best_year}`);if(M.age_now)add('Age',String(M.age_now),'in 2026');
+ if(S)add('Spotify listeners',fmtM(S.listeners),`${djOrd(S.listen_rank)} of ${(dash.data('streams').data||[]).length}`);if(T&&T.tl_rank)add('1001Tracklists',djOrd(T.tl_rank),`${T.tl_support.toLocaleString('en-GB')} DJs played`);if(R)add('RA best',djOrd(R.ra_best),`in ${R.ra_best_year}`);if(M.age_now)add('Age',String(M.age_now),'in 2026');
  el.append(st);
  const hf=djEl('div','dj-fig');hf.style.minHeight='170px';hf.tabIndex=0;hf.setAttribute('role','group');hf.setAttribute('aria-label',`${n}’s place in each poll`);hf.setAttribute('aria-describedby','dj-kbhint');el.append(djEl('h4',null,'Place in each poll'),hf);djHist(hf,c);
  const more=djEl('div','dj-pmore');

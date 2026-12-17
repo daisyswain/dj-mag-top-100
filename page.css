@@ -354,3 +354,54 @@
 .dj .dj-gsub h4{font-family:var(--font-anthropic-serif);font-weight:400;font-size:21px;margin:0}
 .dj .dj-gsub .dj-btn{min-height:40px;padding:0 18px;border-radius:999px;border-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
 .dj .dj-gsub .dj-btn:hover{background:var(--color-fg);color:var(--color-panel)}
+/* selects: chevron inset from the edge */
+.dj select.dash-select,.dj .dj-ctrl select{appearance:none;-webkit-appearance:none;padding:8px 40px 8px 12px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 20px center,right 15px center;background-size:5px 5px,5px 5px;background-repeat:no-repeat;min-height:40px;max-width:100%;cursor:pointer}
+/* Every 2026 DJ: same header height in every column set, so the table doesn't jump */
+.dj .dj-e26 thead th{height:3.6em}
+/* DJ profile: favourite button on the right */
+.dj-ph>div:last-child{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--cds-gap-md);align-items:center}
+.dj-ph>div:last-child>h3,.dj-ph>div:last-child>.dj-pmeta{grid-column:1}
+.dj-ph .dj-pmeta{margin-bottom:0}
+.dj-ph .dj-favbtn{grid-column:2;grid-row:1 / span 2;align-self:center;justify-self:end;white-space:nowrap}
+.dj-ph .dj-plinks{grid-column:1 / -1;margin-top:14px}
+/* stat boxes: labels share a row height, so every number sits on the same line */
+.dj-pstats{row-gap:0;grid-auto-rows:auto}
+.dj-pstats>div{grid-row:span 2;display:grid;grid-template-rows:subgrid;row-gap:6px;margin-bottom:var(--cds-gap-sm);align-content:start}
+.dj-pstats dd{align-self:start}
+.dj-pstats dd small{display:block;margin-top:2px}
+.dj-kpis{row-gap:0}
+.dj-kpis>.dj-card{grid-row:span 3;display:grid;grid-template-rows:subgrid;row-gap:var(--cds-gap-xs);margin-bottom:var(--cds-gap-md);align-content:start}
+.dj-kpis .dj-big{margin:0}
+/* phones */
+@media (max-width:640px){
+ .dj{gap:var(--cds-gap-lg)}
+ .dj-card{padding:var(--cds-pad-md)}
+ .dj .dj-cv-h{font-size:clamp(48px,15vw,72px)}
+ .dj-cover{min-height:max(520px,calc(100svh - 40px))}
+ .dj-chapter>.dj-chead h2,.dj .dj-howread h2,.dj h1{font-size:26px}
+ .dj h3.dj-ct{font-size:18px}
+ .dj-kpis{grid-template-columns:1fr 1fr;column-gap:10px}
+ .dj-kpis .dj-big{font-size:26px}
+ .dj-howread .dj-keys{grid-template-columns:1fr}
+ .dj-howread .dj-keys>div{padding-right:0}
+ .dj-ph{grid-template-columns:64px 1fr;gap:12px;align-items:start}
+ .dj-ph img,.dj-ph .dj-noimg{width:64px;height:64px}
+ .dj-ph h3{font-size:26px}
+ .dj-ph>div:last-child{grid-template-columns:1fr}
+ .dj-ph .dj-favbtn{grid-column:1;grid-row:auto;justify-self:start;margin-top:10px}
+ .dj-pstats{grid-template-columns:1fr 1fr;column-gap:8px}
+ .dj-frow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 6.5em}
+ .dj-search input{font-size:17px}
+ .dj-gsub{padding:14px 16px}
+ .dj .dj-gsub .dj-btn{width:100%;justify-content:center}
+ .dj-gplay{padding:10px 12px}
+ .dj-dec h3{font-size:44px}
+ .dj-dsum{font-size:18px}
+ .dj-mom li{grid-template-columns:3em 1fr}
+ .dj table{font-size:13px}
+ .dj th,.dj td{padding:6px 6px}
+ .dj-ctrl input{max-width:none}
+ .dj-cv-sub{font-size:19px}
+}
+.dj,.dj-chapter{grid-template-columns:minmax(0,1fr)}
+.dj>*,.dj-chapter>*{min-width:0}

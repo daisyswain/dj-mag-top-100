@@ -1,0 +1,15 @@
+:root{color-scheme:dark;
+--font-anthropic-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+--font-anthropic-serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+--color-fg:#ececec;--color-fg-muted:#a3a3a3;--color-bg:#0e0e0e;--color-panel:#1c1c1c;--color-border-line:#333;--color-ok:#4cc38a;--color-bad:#f06d5b;
+--cds-text-secondary:#a3a3a3;--cds-chart-axis:#555;--cds-chart-grid:#2c2c2c;--cds-surface-popover:#262626;--cds-border:#444;--cds-shadow-popover:0 6px 24px rgba(0,0,0,.45);
+--cds-font-size-title:32px;--cds-font-size-heading:20px;--cds-font-size-body:16px;--cds-font-size-caption:13.5px;--cds-font-weight-medium:600;--cds-font-weight-regular:400;
+--cds-gap-xs:6px;--cds-gap-sm:10px;--cds-gap-md:16px;--cds-gap-lg:24px;--cds-gap-xl:40px;--cds-pad-sm:8px;--cds-pad-md:14px;--cds-pad-lg:20px;--cds-radius:10px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
+body{font-family:var(--font-anthropic-sans);-webkit-font-smoothing:antialiased}
+#dash-root{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 60px}
+a{color:inherit}
+.dash-select{font:inherit;font-size:var(--cds-font-size-caption);padding:7px 10px;border-radius:var(--cds-radius);border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);max-width:100%}
+.dash-skeleton{opacity:.5}
+.site-foot{max-width:1240px;margin:0 auto;padding:24px clamp(16px,3vw,40px) 48px;color:var(--color-fg-muted);font-size:13px;border-top:1px solid var(--color-border-line)}

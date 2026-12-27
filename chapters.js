@@ -5,6 +5,7 @@ const set=id=>{cur=CH.includes(id)?id:'home';for(const c of CH)root.classList.to
 const redraw=()=>{const sec=cur==='home'?document.getElementById('find'):document.getElementById(cur);if(!sec)return;const n=new Set([...sec.querySelectorAll('[data-draw]')].map(e=>e.getAttribute('data-draw')));for(const x of n){try{dash.draw(x)}catch(e){}}};
 const go=(id,target)=>{root.classList.remove('dj-guide-on','dj-hist-on');set(id);if(cur==='notes'){const n=document.getElementById('notes');if(n)n.open=true}
  requestAnimationFrame(()=>{redraw();const t=document.getElementById(target||(cur==='home'?'top':cur));if(t){if(window.djScrollTo&&target!=='top')window.djScrollTo(t);else t.scrollIntoView({block:'start'})}if(window.djSpySet)window.djSpySet(cur==='home'?'find':cur)})};
+window.djGo=go;window.djHome=()=>{const from=cur;root.classList.remove('dj-guide-on','dj-hist-on');if(cur!=='home'){set('home');redraw()}return from};
 root.classList.add('dj-chmode');
 const h0=decodeURIComponent((location.hash||'').slice(1));set(chOf(h0)||'home');setTimeout(redraw,60);
 document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(!a||!root.contains(a))return;const id=decodeURIComponent(a.getAttribute('href').slice(1));const ch=chOf(id);if(!ch)return;ev.preventDefault();ev.stopPropagation();go(ch,id===ch?null:id);if(window.dash&&dash.setLink)dash.setLink(id)},true);

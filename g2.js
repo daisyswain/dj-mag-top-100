@@ -34,3 +34,5 @@ dash.draw('hdecades',(el)=>{const nav=`<div class="dj-decnav" role="group" aria-
  for(const b of el.querySelectorAll('[data-style]'))b.addEventListener('click',()=>{window.djHSel=b.dataset.style;window.djHFam=null;window.djHDj=null;hiRedraw();window.djScrollTo(document.getElementById('h44'))})});
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('.dj-gopen,.dj-hopen');if(t)setTimeout(()=>{dash.draw('gcards');dash.draw('gplay');dash.draw('hdecades')},0)});
 setTimeout(()=>{dash.draw('gplay');dash.draw('hdecades')},0);
+(()=>{let raf=0;const tick=()=>{raf=0;for(const p of document.querySelectorAll('.dj-gplay')){const c=p.previousElementSibling;p.classList.toggle('dj-stuck',!!c&&p.offsetHeight>0&&p.getBoundingClientRect().top<c.getBoundingClientRect().bottom-1)}};
+const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};document.addEventListener('scroll',go,{capture:true,passive:true});window.addEventListener('resize',go);if(window.ResizeObserver){const ro=new ResizeObserver(go);for(const p of document.querySelectorAll('.dj-gplay')){ro.observe(p);if(p.previousElementSibling)ro.observe(p.previousElementSibling)}}go()})();
